@@ -1,0 +1,29 @@
+name: Packa upp sidan
+on:
+  push:
+    paths: ['paket/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  packa:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" r
+          cd r
+          test -f paket/sajt.zip.00 || exit 0
+          cat paket/sajt.zip.* > /tmp/sajt.zip
+          unzip -tq /tmp/sajt.zip
+          git rm -rq --ignore-unmatch . ':!.github'
+          rm -rf paket
+          unzip -oq /tmp/sajt.zip -d .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Uppdatera webbplatsen"
+          git push -q
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
