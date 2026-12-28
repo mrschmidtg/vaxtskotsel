@@ -1,6 +1,6 @@
 # Växtskötsel
 
-Sökbar guide till 223 vanliga växter i Sverige: sådd, plantering, kruka, sjuka plantor, ohyra och giftighet för människa, katt, hund, fågel, marsvin och kanin.
+Sökbar guide till 355 växter från Sverige och världen: sådd, plantering, kruka, sjuka plantor, ohyra och giftighet för människa, katt, hund, fågel, marsvin och kanin.
 
 **Öppna sidan:** https://mrschmidtg.github.io/vaxtskotsel/
 
